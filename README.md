@@ -1,5 +1,6 @@
 This is the README file
 
+Below I include the directed acyclic graph (DAG) (generated with [dagitty](https://www.dagitty.net/dags.html#)) corresponding to the causal assumptions made in this study. Variable descriptions and full path information is found in [dag_variables.md](docs/dag_variables.md)
 
 ![alt text](docs/DAG.png)
 
