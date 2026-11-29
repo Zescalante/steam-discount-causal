@@ -1,38 +1,42 @@
-# DAG Information
+# Deciphering the DAG 
 
 ## Variables
 
-Outcome: Number of concurrent players at time t, Y(t)
-Treatment/Exposure: Game gets discounted, D
+- **Outcome**: Number of concurrent players at time t, Y(t)
+- **Treatment/Exposure**: Game gets discounted, D
 
-Game Age, A, Observed
-Calendar Time, CT, Observed
-Price, P, Observed
-Spillover (Other game discount affects this one), SO, Observed
-Publisher Promotion, PP, Observed
+### Observed
 
-Store Visibility, V, Unobserved
-Stable Traits (genre appeal, game quality), ST, Unobserved
-Popularity (interest surges, attention), PO, Unobserved
-External Events (e.g. popularity surge unrelated to price drop, temporary outage), EE, Unobserved
-Seasonal Sale, SS, Unobserved
-Ongoing Support (DLC/Updates), OS, Unobserved
-Competing Releases, CR, Unobserved
+- Game Age, A, the time elapse (in days) since release of the game
+- Calendar Time, CT
+- Price, P, current price on day t
+- Spillover (Other game discount affects this one), SO
+- Publisher Promotion, PP
+
+### Unobserved 
+
+- Store Visibility, V, a measure of a game's visibility on Steam
+- Stable Traits, ST, Unchanging aspects of the game (genre appeal, game quality)
+- Popularity, PO, interest surges, attention on the game
+- External Events, EE, outside events causing popularity surges unrelated to a game's price drop, temporary Steam site outage, etc.
+- Seasonal Sale, SS, sales discounting a wide array of games (unrelated by publisher, genre, etc.)
+- Ongoing Support, OS, this covers DLC/updates leading to a game's discount or a rise in popularity PO
+- Competing Releases, CR, alignment of game releases influencing one another's player counts
 
 ## Legend
 
-Green Ellipse: Treatment variable
-Grey Ellipse: Unobserved variable
-Blue Ellipse, Black Border: Outcome
-Blue Ellipes: Ancestor of outcome
-Pink Ellipse: Ancestor of outcome and exposure
-Pink Arrow: Biasing path
-Green Arrow: Causal path
+- Green ellipse: Treatment variable
+- Grey ellipse: Unobserved variable
+- Blue ellipse, black border: Outcome
+- Blue ellipse: Ancestor of outcome
+- Pink ellipse: Ancestor of both outcome and exposure
+- Pink arrow: Biasing path
+- Green arrow: Causal path
 
 
 ## Paths
 
-D → P/V/PO → Y:  The main causal path. Total effect is the sum of P/V/PO. The effect I want to study.
+D → P/V/PO → Y:  The main causal path. Total effect is the sum of P/V/PO.
 
 | Path | How it’s handled | How to check |
 | --- | --- | --- |
@@ -51,7 +55,15 @@ D → P/V/PO → Y:  The main causal path. Total effect is the sum of P/V/PO. Th
 | D ← PP → SO → Y | Flagging publisher-wide promotion days and control for them or restrict to isolated discounts | Dropping PP windows and comparing estimates with and without those events |
 | D → PO ← OS → Y | Collider path. Closed by default. No handling. Don’t adjust for PO | — |
 
+| Group | Paths (common cause) | Handled By | Checks |
+| --- | --- | --- | --- |
+| Stable per-game | ST (both rows) | Game fixed-effects (FE) | Pre-trends; balance on trends |
+| Common across games | SS, CT → SS, CT → CR (common part), SO (common part) | Time FE | Drop storewide-sale windows; sale vs. off-sale |
+| Observed, game-specific | A, PP, Y(t-1), SO/CR (varying part) | Control, match, or exclude | Balance, drop PP and release windows; alternative controls |
+| Unobserved, game-specific | OS (both rows), EE | Not handled | Pre-trends; spike-exclusion; sensitivity; limitations |
+| Collider | D → PO ← OS → Y | Don’t adjust for PO | None needed |
+| Causal paths | D → P/V/PO → Y | Not blocked | None |
 
 ## Notes
 
-Some arrows (e.g. EE, SO, CR) into Y(t-1) were exluded from the DAG for visually clarity. These are implicitly assumed.
+Some arrows (e.g. EE, SO, CR) into Y(t-1) were exluded from the DAG for visual clarity. These are implicitly assumed.
