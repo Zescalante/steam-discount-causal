@@ -66,6 +66,8 @@ There's no attribute incdicate when a steam sale occurs, so I'll need to infer i
 
 - Free-to-play games: Can I utilize these in the analysis? They have no price history, and likely different engagement dynamics. Maybe use them as a diagnostic group for platform-wide shocks, but that's secondary.
 
+- Discount duration: price changes lasting under 24 hours aren't listed in the data.
+
 ## Note 
 
 This study is a first foray into causal inference, to familiarize myself with the concepts/tools in an applied capacity.

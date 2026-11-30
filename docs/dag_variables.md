@@ -7,31 +7,31 @@
 
 ### Observed
 
-- Game Age, A, the time elapse (in days) since release of the game
-- Calendar Time, CT
-- Price, P, current price on day t
-- Spillover (Other game discount affects this one), SO
-- Publisher Promotion, PP
+- **Game Age, A**, the time elapse (in days) since release of the game
+- **Calendar Time, CT**
+- **Price, P**, current price on day t
+- **Spillover, SO**, interference, comparision games could lose players to the treated game
+- **Publisher Promotion, PP**, indicator of a publisher-wide discounting of games
 
 ### Unobserved 
 
-- Store Visibility, V, a measure of a game's visibility on Steam
-- Stable Traits, ST, Unchanging aspects of the game (genre appeal, game quality)
-- Popularity, PO, interest surges, attention on the game
-- External Events, EE, outside events causing popularity surges unrelated to a game's price drop, temporary Steam site outage, etc.
-- Seasonal Sale, SS, sales discounting a wide array of games (unrelated by publisher, genre, etc.)
-- Ongoing Support, OS, this covers DLC/updates leading to a game's discount or a rise in popularity PO
-- Competing Releases, CR, alignment of game releases influencing one another's player counts
+- **Store Visibility, V**, a measure of a game's visibility on Steam
+- **Stable Traits, ST**, assumed as unchanging aspects of the game (genre appeal, game quality)
+- **Popularity, PO**, interest surges, attention on the game
+- **External Events, EE**, outside events causing popularity surges unrelated to a game's price drop, temporary Steam site outage, etc.
+- **Seasonal Sale, SS**, sales discounting a wide array of games (unrelated by publisher, genre, etc.)
+- **Ongoing Support, OS**, this covers DLC/updates leading to a game's discount or a rise in popularity PO
+- **Competing Releases, CR**, alignment of game releases influencing one another's player counts
 
 ## Legend
 
-- Green ellipse: Treatment variable
-- Grey ellipse: Unobserved variable
-- Blue ellipse, black border: Outcome
-- Blue ellipse: Ancestor of outcome
-- Pink ellipse: Ancestor of both outcome and exposure
-- Pink arrow: Biasing path
-- Green arrow: Causal path
+- **Green ellipse**: Treatment variable
+- **Grey ellipse**: Unobserved variable
+- **Blue ellipse**, black border: Outcome
+- **Blue ellipse**: Ancestor of outcome
+- **Pink ellipse**: Ancestor of both outcome and exposure
+- **Pink arrow**: Biasing path
+- **Green arrow**: Causal path
 
 
 ## Paths
