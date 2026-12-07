@@ -16,3 +16,14 @@ The paths (causal/backdoor/collider) generated from this DAG can be grouped as f
 | Observed, game-specific | A, PP, Y(t-1), SO/CR (varying part) | Control, match, or exclude | Balance, drop PP and release windows; alternative controls |
 | Unobserved, game-specific | OS, EE | Not handled | Pre-trends; spike-exclusion; sensitivity; limitations |
 | Collider | D → PO ← OS → Y | Don’t adjust for PO | None needed |
+
+
+
+
+
+
+
+## Data 
+
+The raw datasets are not included in this repository. Download the dataset from the [source](https://data.mendeley.com/datasets/ycy3sy3vj2/1) and place within the data directory, labeling the folder as `raw`.
+

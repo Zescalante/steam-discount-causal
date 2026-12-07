@@ -1,2 +1,3 @@
-data/raw/steam_dataset
+data/raw/
+data/interim/
 **/.DS_Store
