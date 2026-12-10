@@ -84,20 +84,71 @@ Pre-processing similar to developer data.
 
     - ['Violent', 'Gore', 'Sexual Content', 'Nudity']
 
-    - 22 apps have at least one these genres listed. Removing these rows, leaving 1969 apps
+    - 22 apps have at least one these genres listed. Removing these cells 
+
+* Creating boolean columns for apps with labels 'Free to Play' and 'Early Access'. Then removed those descriptors from their rows and moved remaining genre strings left. Removed any resulting 'None' columns
+
+* Final shape: (1969, 10) [appid, genre_1,..., genre_7, freetoplay, earlyaccess]
+
+* Ten genres remain: ['Action' 'RPG' 'Strategy' 'Adventure' 'Indie' 'Simulation' 'Casual' 'Massively Multiplayer' 'Racing' 'Sports']
+
+* Exported df as parquet `data/interim/appgenres.parquet`
 
 
 
 ## Application Publishers
 
+* Used encoding='cp1252' to read.
+
+* Cleaned developer names. Normalized to lowercase, trimmed whitespace, removed legal abbrevs. Normalized Feral Interactive and Aspyr (They have (Mac), (Linux) etc. add-ons), and collapsed any matching dev names per row, moving any new None gaps by moving names over. 
+
+* [appid, publisher_1,..., publisher_4]
+
+* 240 publishers have two or more titles. This covers 1239 unique games, or about 62% of the 2000 apps.
+
 ## Application Information
+
+* Started by reducing to apps with price histories (ph_appids.parquet). 1512 apps remaining.
+
+* Used encoding='cp1252' to read.
+
+* 19 apps had no release date. Manually added them.
+
+* Dropped games with type 'dlc' and 'mod'. Reduced 1512 to 1508.
+
+* 53 games listed as releasing after 2017-12-11 (denoted with new column). These are likely all early access, and release is their official full release.
+
+* Then reduced to apps that are included in the genre data. 1508 to 1478.
+
+* Dropped type and freetoplay columns
+
+* Final shape: (1478, 4)
+
+
+
 
 ## Application Support Languages
 
+Wil not be using this data. 
+
 ## Applcation Tags
+
+Haven't delved into this one yet. But just inspecting the csv, this seems have more descriptive genres than the genre data? What to do here?
 
 ## Application Packages
 
+I don't think this dataset will be useful. Manually checked a few appids for inclusion in the appinfo data, and none were included.
+
 ## Player Counts
+
+* Converted all playercount csvs into parquet. 5 minute and hourly logs stored separately in `data/interim/playercounts_5min` and `data/interim/playercounts_1hour`.
+
+* Each parquet's history reduced to start from 2019-04-07.
+
+
+
+
+
+## Estimand
 
 Regarding the estimand, I'll define lasting engagement as an increase in mean weekly(?) concurrent players after one month. 
