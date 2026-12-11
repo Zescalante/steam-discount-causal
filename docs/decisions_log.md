@@ -88,11 +88,13 @@ Pre-processing similar to developer data.
 
 * Creating boolean columns for apps with labels 'Free to Play' and 'Early Access'. Then removed those descriptors from their rows and moved remaining genre strings left. Removed any resulting 'None' columns
 
-* Final shape: (1969, 10) [appid, genre_1,..., genre_7, freetoplay, earlyaccess]
+* Current shape: (1969, 10) [appid, genre_1,..., genre_7, freetoplay, earlyaccess]
 
 * Ten genres remain: ['Action' 'RPG' 'Strategy' 'Adventure' 'Indie' 'Simulation' 'Casual' 'Massively Multiplayer' 'Racing' 'Sports']
 
-* Exported df as parquet `data/interim/appgenres.parquet`
+Genre orderings are alphabetical. Instead of genre_1,...genre_7 columns, one-hot encoding each of the genres.
+
+* Final shape (1969, 13) (appid, Action,..., Strategy, freetoplay, earlyaccess). Exported df as parquet `data/interim/appgenres.parquet`
 
 
 
@@ -122,9 +124,7 @@ Pre-processing similar to developer data.
 
 * Dropped type and freetoplay columns
 
-* Final shape: (1478, 4)
-
-
+* Final shape: (1478, 4). Exported df as parquet `data/interim/appinfo.parquet`
 
 
 ## Application Support Languages
