@@ -106,6 +106,8 @@ Genre orderings are alphabetical. Instead of genre_1,...genre_7 columns, one-hot
 
 * [appid, publisher_1,..., publisher_4]
 
+* 141 apps have no publishers.
+
 * 240 publishers have two or more titles. This covers 1239 unique games, or about 62% of the 2000 apps.
 
 ## Application Information
